@@ -2015,8 +2015,6 @@ impl<T: PartialEq> ThinVec<T> {
     }
 }
 
-#[cold]
-#[inline(never)]
 fn drop_non_singleton<T>(this: &mut ThinVec<T>) {
     unsafe {
         ptr::drop_in_place(&mut this[..]);
@@ -2348,8 +2346,6 @@ where
 {
     #[inline]
     fn clone(&self) -> ThinVec<T> {
-        #[cold]
-        #[inline(never)]
         fn clone_non_singleton<T: Clone>(this: &ThinVec<T>) -> ThinVec<T> {
             let len = this.len();
             let mut new_vec = ThinVec::<T>::with_capacity(len);
@@ -2684,8 +2680,6 @@ unsafe impl<T> core::iter::TrustedLen for IntoIter<T> {}
 impl<T> Drop for IntoIter<T> {
     #[inline]
     fn drop(&mut self) {
-        #[cold]
-        #[inline(never)]
         fn drop_non_singleton<T>(this: &mut IntoIter<T>) {
             // Leak on panic.
             struct DropGuard<'a, T>(&'a mut IntoIter<T>);
