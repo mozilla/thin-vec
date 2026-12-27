@@ -1539,9 +1539,10 @@ impl<T> ThinVec<T> {
     /// ```
     pub fn split_off(&mut self, at: usize) -> ThinVec<T> {
         let old_len = self.len();
-        let new_vec_len = old_len - at;
 
         assert!(at <= old_len, "Index out of bounds");
+
+        let new_vec_len = old_len - at;
 
         unsafe {
             let mut new_vec = ThinVec::with_capacity(new_vec_len);
@@ -3335,6 +3336,13 @@ mod tests {
         }
         assert_eq!(vec, []);
         assert_eq!(vec2, [(), (), ()]);
+    }
+
+    #[test]
+    #[should_panic(expected = "Index out of bounds")]
+    fn test_split_off_out_of_bounds() {
+        let mut v = thin_vec![1, 2, 3];
+        v.split_off(4);
     }
 
     #[test]
